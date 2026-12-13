@@ -7,14 +7,14 @@
     <link rel="apple-touch-icon" href="/assets/logo.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <title>Kaka Cafe Yelahanka | Best Pure Veg North Indian &amp; Rajasthani Restaurant Bengaluru</title>
+    <title>Kaka Cafe Yelahanka | Best Pure Veg North Indian Food &amp; Rajasthani Restaurant</title>
     <meta
       name="description"
-      content="Best 100% Pure Veg North Indian, Rajasthani Dal Bati Churma &amp; Punjabi restaurant in Yelahanka, Bengaluru. Pure desi ghee, zero palm oil, Strict Jain &amp; Vegan food."
+      content="Best 100% Pure Veg North Indian, Rajasthani Dal Bati Churma &amp; Punjabi food in Yelahanka, Bengaluru. Pure desi ghee, zero palm oil, Strict Jain &amp; Vegan menu."
     />
     <meta
       name="keywords"
-      content="best north indian restaurant in yelahanka, north indian restaurant near me bangalore, pure veg restaurant yelahanka, rajasthani restaurant bangalore, dal bati churma bangalore, dal bati churma yelahanka, strict jain restaurant yelahanka, no onion no garlic restaurant bangalore, vegan north indian food bangalore, punjabi paratha near sobha althea, dal pakwaan bangalore, dudh sev tamatar bangalore, pure desi ghee zero palm oil restaurant, kitty party venue yelahanka, small birthday party cafe yelahanka, pure veg catering north bangalore, hebbal jakkur sahakar nagar manyata tech park airport road restaurant"
+      content="best north indian restaurant in yelahanka, north indian food near me bangalore, pure veg restaurant yelahanka, rajasthani restaurant bangalore, dal bati churma bangalore, dal bati churma yelahanka, strict jain restaurant yelahanka, no onion no garlic restaurant bangalore, vegan north indian food bangalore, punjabi paratha near sobha althea, dal pakwaan bangalore, dudh sev tamatar bangalore, pure desi ghee zero palm oil restaurant, kitty party venue yelahanka, pure veg catering north bangalore, hebbal jakkur sahakar nagar manyata tech park airport road food"
     />
     <meta
       name="robots"
@@ -22,6 +22,8 @@
     />
     <meta name="theme-color" content="#FAB818" />
     <link rel="canonical" href="https://kakacafe.in/" />
+    <link rel="alternate" hreflang="en-IN" href="https://kakacafe.in/" />
+    <link rel="alternate" hreflang="x-default" href="https://kakacafe.in/" />
 
     <!-- Local Geo Signals -->
     <meta name="geo.region" content="IN-KA" />
@@ -97,6 +99,14 @@
             "inLanguage": "en-IN",
             "publisher": {
               "@id": "https://kakacafe.in/#restaurant"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://kakacafe.in/menu?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
             }
           },
           {
@@ -163,8 +173,26 @@
               "Sindhi",
               "Pure Vegetarian",
               "Jain",
-              "Vegan-Friendly"
+              "Vegan",
+              "Indian",
+              "Street Food",
+              "Indian Sweets",
+              "Desi Chinese",
+              "Thali",
+              "Breakfast"
             ],
+            "openingHours": "Mo-Su 10:00-22:00",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Kaka Cafe Pure Veg Food & Catering Offerings",
+              "itemListElement": [
+                { "@type": "OfferCatalog", "name": "Rajasthani Dal Bati Churma & Royal Thalis" },
+                { "@type": "OfferCatalog", "name": "North Indian Paneer Curries, Dal Tadka & Ghee Phulkas" },
+                { "@type": "OfferCatalog", "name": "Cast-Iron Tawa Stuffed Ghee Parathas (Breakfast & All-Day)" },
+                { "@type": "OfferCatalog", "name": "Sindhi Dal Pakwaan, Street Chaats & Evening Snacks" },
+                { "@type": "OfferCatalog", "name": "Strict Jain (No Onion, No Garlic) & Vegan Plant-Based Food" }
+              ]
+            },
             "priceRange": "₹₹",
             "acceptsReservations": true,
             "paymentAccepted": "Cash, UPI, Credit Card, Debit Card",

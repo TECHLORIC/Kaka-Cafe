@@ -5,7 +5,8 @@ import { FAQS } from '../data/faqData';
 
 const GOOGLE_MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=Kaka+Cafe+Shop+No+5+Maruthi+Nagar+Harohalli+Beside+Sobha+Althea+5th+Main+Road+Yelahanka+Bengaluru+560064";
 
-export default function ContactSection({ onOpenReservation, onOpenKakaGroup }) {
+export default function ContactSection({ onOpenReservation, onOpenKakaGroup, standalone = true }) {
+  const HeadingTag = standalone ? 'h1' : 'h2';
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
   const toggleFaq = (index) => {
@@ -13,7 +14,12 @@ export default function ContactSection({ onOpenReservation, onOpenKakaGroup }) {
   };
 
   return (
-    <section id="contact" className="pt-28 sm:pt-36 pb-24 px-4 md:px-8 bg-kaka-parchment relative overflow-hidden">
+    <section
+      id="contact"
+      className={`${
+        standalone ? 'pt-28 sm:pt-36 pb-24' : 'py-24 scroll-mt-20'
+      } px-4 md:px-8 bg-kaka-parchment relative overflow-hidden`}
+    >
       {/* Decorative jaali overlay */}
       <div className="absolute inset-0 bg-jaali-light opacity-50 pointer-events-none" />
 
@@ -25,9 +31,9 @@ export default function ContactSection({ onOpenReservation, onOpenKakaGroup }) {
             <span>Visit Us in Yelahanka</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
+          <HeadingTag className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
             Visit Kaka Cafe Yelahanka — <span className="text-kaka-terracotta">Directions, Hours &amp; Local Hub</span>
-          </h1>
+          </HeadingTag>
 
           <p className="text-sm md:text-base text-kaka-charcoal/80 leading-relaxed">
             Conveniently nestled beside Sobha Althea on 5th Main Road, Yelahanka. We are open all 7 days for dine-in, takeaway, and celebrations.

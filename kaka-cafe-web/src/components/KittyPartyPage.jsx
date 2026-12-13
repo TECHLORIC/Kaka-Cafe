@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { PartyPopper, Users, Sparkles, ShieldCheck } from 'lucide-react';
 
-export default function KittyPartyPage() {
+export default function KittyPartyPage({ standalone = true }) {
+  const HeadingTag = standalone ? 'h1' : 'h2';
+  const SubHeadingTag = standalone ? 'h2' : 'h3';
   const [minDate, setMinDate] = useState('');
 
   useEffect(() => {
@@ -42,7 +44,9 @@ export default function KittyPartyPage() {
   return (
     <section
       id="host"
-      className="pt-28 sm:pt-36 pb-24 px-4 md:px-8 bg-gradient-to-b from-kaka-cream via-kaka-parchment/70 to-kaka-cream relative overflow-hidden"
+      className={`${
+        standalone ? 'pt-28 sm:pt-36 pb-24' : 'pt-24 pb-12 scroll-mt-20'
+      } px-4 md:px-8 bg-gradient-to-b from-kaka-cream via-kaka-parchment/70 to-kaka-cream relative overflow-hidden`}
     >
       {/* Decorative Jaali Pattern */}
       <div className="absolute inset-0 bg-jaali-light opacity-50 pointer-events-none" />
@@ -54,9 +58,9 @@ export default function KittyPartyPage() {
             <span>Operational Tier 01 • In-Cafe Hosting</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
+          <HeadingTag className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
             Host Birthday Parties, <span className="text-kaka-terracotta">Kitty Parties &amp; Events in Yelahanka</span>
-          </h1>
+          </HeadingTag>
 
           <p className="text-sm md:text-base text-kaka-charcoal/80 leading-relaxed">
             Finding a cozy, hygienic, 100% pure vegetarian venue for private milestone events can be difficult. Kaka Cafe offers dedicated property reservations for small gatherings of <strong>15 to 60 guests</strong> in Yelahanka.
@@ -71,7 +75,7 @@ export default function KittyPartyPage() {
                 <Sparkles className="w-5 h-5 text-kaka-terracotta" />
               </span>
               <div className="space-y-1.5">
-                <h2 className="text-sm font-serif font-bold text-kaka-charcoal">Kitty Parties & Ladies’ Lunches</h2>
+                <SubHeadingTag className="text-sm font-serif font-bold text-kaka-charcoal">Kitty Parties & Ladies’ Lunches</SubHeadingTag>
                 <p className="text-xs text-kaka-charcoal/75 leading-6">
                   Customized multi-course grazing menus featuring chatpata street chaats, crispy dal pakwaan, cheese parathas, mocktails, and royal desserts.
                 </p>
@@ -83,7 +87,7 @@ export default function KittyPartyPage() {
                 <PartyPopper className="w-5 h-5" />
               </span>
               <div className="space-y-1.5">
-                <h2 className="text-sm font-serif font-bold text-kaka-charcoal">Birthday & Anniversary Celebrations</h2>
+                <SubHeadingTag className="text-sm font-serif font-bold text-kaka-charcoal">Birthday & Anniversary Celebrations</SubHeadingTag>
                 <p className="text-xs text-kaka-charcoal/75 leading-6">
                   Reserved seating, warm haveli garden ambiance, customizable pure veg buffets, and zero interference from regular cafe footfall.
                 </p>
@@ -95,7 +99,7 @@ export default function KittyPartyPage() {
                 <ShieldCheck className="w-5 h-5" />
               </span>
               <div className="space-y-1.5">
-                <h2 className="text-sm font-serif font-bold text-kaka-charcoal">Family Reunions & Poojas</h2>
+                <SubHeadingTag className="text-sm font-serif font-bold text-kaka-charcoal">Family Reunions & Poojas</SubHeadingTag>
                 <p className="text-xs text-kaka-charcoal/75 leading-6">
                   Dedicated sattvic and strict Jain menus prepared purely without onion, garlic, or root vegetables.
                 </p>
@@ -107,7 +111,7 @@ export default function KittyPartyPage() {
                 <Users className="w-5 h-5 text-kaka-ochre" />
               </span>
               <div className="space-y-1.5">
-                <h2 className="text-sm font-serif font-bold text-kaka-charcoal">Corporate Team Luncheons</h2>
+                <SubHeadingTag className="text-sm font-serif font-bold text-kaka-charcoal">Corporate Team Luncheons</SubHeadingTag>
                 <p className="text-xs text-kaka-charcoal/75 leading-6">
                   Fast, fresh executive thalis and live paratha spreads for technology and business teams along the Airport Road corridor.
                 </p>
@@ -121,9 +125,9 @@ export default function KittyPartyPage() {
               <span className="text-xs font-serif font-bold uppercase tracking-wider text-kaka-terracotta block">
                 Instant WhatsApp Booking Request
               </span>
-              <h2 className="text-xl sm:text-2xl font-serif font-black text-kaka-charcoal">
+              <SubHeadingTag className="text-xl sm:text-2xl font-serif font-black text-kaka-charcoal">
                 Reserve Kaka Cafe for 15 to 60 Guests
-              </h2>
+              </SubHeadingTag>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">

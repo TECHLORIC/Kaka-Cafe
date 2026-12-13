@@ -1,34 +1,54 @@
-import React, { useState, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Sparkles, MessageCircle, ShieldCheck, Flame, RefreshCw, ChevronDown, ChevronUp } from 'lucide-react';
 import { CATEGORIES, MENU_ITEMS } from '../data/menuData';
+import { CATEGORY_SLUG_MAP } from '../data/seoRoutes';
 
-const INITIAL_VISIBLE = 5;
+const INITIAL_VISIBLE = 3;
 
-export default function MenuSection() {
+export default function MenuSection({
+  standalone = true,
+  categoryFilter = null,
+  dietFilter = null,
+  headingPrefix = null,
+  headingHighlight = null,
+  headingSubtitle = null,
+}) {
+  const HeadingTag = standalone ? 'h1' : 'h2';
   const [searchParams, setSearchParams] = useSearchParams();
-  const [searchTerm, setSearchTerm] = useState('');
+  const urlQuery = searchParams.get('q') || '';
+  const [searchTerm, setSearchTerm] = useState(urlQuery);
   const [mobileTab, setMobileTab] = useState('vegan-jain');
   const [showAllVeganJain, setShowAllVeganJain] = useState(false);
   const [showAllOnlyJain, setShowAllOnlyJain] = useState(false);
-  const [showOtherVeg, setShowOtherVeg] = useState(false);
+  const [userToggledOtherVeg, setUserToggledOtherVeg] = useState(null);
 
-  const rawCategory = searchParams.get('category') || 'all';
+  useEffect(() => {
+    setSearchTerm(urlQuery);
+  }, [urlQuery]);
+
+  const rawCategory = categoryFilter || searchParams.get('category') || 'all';
   const selectedCategory = CATEGORIES.some((c) => c.id === rawCategory) ? rawCategory : 'all';
 
   const handleSelectCategory = (catId) => {
     if (!catId || catId === 'all') {
-      setSearchParams({});
+      setSearchParams({}, { replace: true });
     } else {
-      setSearchParams({ category: catId });
+      setSearchParams({ category: catId }, { replace: true });
     }
   };
 
   const isSearching = searchTerm.trim() !== '';
 
-  // Filter across ALL 66 items by active category and search query
+  // Filter across ALL 66 items by active diet, category, and search query
   const filteredItems = useMemo(() => {
     return MENU_ITEMS.filter((item) => {
+      if (dietFilter === 'jain' && !item.isJain) {
+        return false;
+      }
+      if (dietFilter === 'vegan' && !item.isVegan) {
+        return false;
+      }
       if (selectedCategory && selectedCategory !== 'all' && item.category !== selectedCategory) {
         return false;
       }
@@ -46,7 +66,7 @@ export default function MenuSection() {
 
       return true;
     });
-  }, [selectedCategory, searchTerm]);
+  }, [dietFilter, selectedCategory, searchTerm]);
 
   // Mutually exclusive split: 16 Vegan+Jain + 21 Only Jain + 29 Pure Veg & Vegan = 66
   const veganJainItems = useMemo(
@@ -62,20 +82,36 @@ export default function MenuSection() {
     [filteredItems]
   );
 
+  const autoExpandOtherVeg =
+    isSearching ||
+    dietFilter === 'vegan' ||
+    (selectedCategory !== 'all' && veganJainItems.length === 0);
+  const showOtherVegExpanded =
+    userToggledOtherVeg !== null ? userToggledOtherVeg : autoExpandOtherVeg;
+
+  const activeMobileTab =
+    mobileTab === 'vegan-jain' && veganJainItems.length === 0 && onlyJainItems.length > 0
+      ? 'only-jain'
+      : mobileTab === 'only-jain' && onlyJainItems.length === 0 && veganJainItems.length > 0
+      ? 'vegan-jain'
+      : mobileTab;
+
   const hasActiveFilters =
     isSearching ||
-    (selectedCategory && selectedCategory !== 'all') ||
+    (!categoryFilter && selectedCategory && selectedCategory !== 'all') ||
     showAllVeganJain ||
     showAllOnlyJain ||
-    showOtherVeg;
+    userToggledOtherVeg === true;
 
   const handleReset = () => {
     setSearchTerm('');
     setMobileTab('vegan-jain');
     setShowAllVeganJain(false);
     setShowAllOnlyJain(false);
-    setShowOtherVeg(false);
-    handleSelectCategory('all');
+    setUserToggledOtherVeg(null);
+    if (!categoryFilter) {
+      handleSelectCategory('all');
+    }
   };
 
   const renderDishCard = (item, isCollapsed) => (
@@ -209,7 +245,12 @@ export default function MenuSection() {
   ];
 
   return (
-    <section id="menu" className="pt-28 sm:pt-36 pb-24 px-4 md:px-8 bg-kaka-parchment/80 relative overflow-hidden">
+    <section
+      id="menu"
+      className={`${
+        standalone ? 'pt-28 sm:pt-36 pb-24' : 'py-24 scroll-mt-20'
+      } px-4 md:px-8 bg-kaka-parchment/80 relative overflow-hidden`}
+    >
       {/* Decorative jaali backdrop */}
       <div className="absolute inset-0 bg-jaali-light opacity-50 pointer-events-none" />
 
@@ -221,12 +262,16 @@ export default function MenuSection() {
             <span>Pure Desi Ghee Gastronomy</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
-            Complete <span className="text-kaka-terracotta">Pure Veg, Vegan &amp; Jain Menu</span>
-          </h1>
+          <HeadingTag className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
+            {headingPrefix || 'Complete'}{' '}
+            <span className="text-kaka-terracotta">
+              {headingHighlight || 'Pure Veg, Vegan & Jain Menu'}
+            </span>
+          </HeadingTag>
 
           <p className="text-sm md:text-base text-kaka-charcoal/80 leading-relaxed">
-            Authentic preparations crafted without commercial shortcuts. Freshly cooked, never reheated from deep freezes.
+            {headingSubtitle ||
+              'Authentic preparations crafted without commercial shortcuts. Freshly cooked, never reheated from deep freezes.'}
           </p>
         </div>
 
@@ -253,12 +298,18 @@ export default function MenuSection() {
             <span className="px-3 py-1 rounded-full bg-white/10 text-kaka-ochre border border-kaka-ochre/30">
               ✓ Pure Desi Ghee
             </span>
-            <span className="px-3 py-1 rounded-full bg-white/10 text-jain-amber border border-jain-amber/30">
+            <Link
+              to="/jain-food"
+              className="px-3 py-1 rounded-full bg-white/10 text-jain-amber border border-jain-amber/30 hover:bg-white/20 transition-colors"
+            >
               ✓ Strict Jain [J]
-            </span>
-            <span className="px-3 py-1 rounded-full bg-white/10 text-emerald-400 border border-emerald-400/30">
+            </Link>
+            <Link
+              to="/vegan-food"
+              className="px-3 py-1 rounded-full bg-white/10 text-emerald-400 border border-emerald-400/30 hover:bg-white/20 transition-colors"
+            >
               ✓ Vegan [V] Options
-            </span>
+            </Link>
           </div>
         </div>
 
@@ -289,15 +340,27 @@ export default function MenuSection() {
           <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
             {CATEGORIES.map((cat) => {
               const isActive = (selectedCategory || 'all') === cat.id;
+              const pillClass = `px-4 py-2 rounded-xl text-xs font-serif font-bold whitespace-nowrap transition-all shadow-sm ${
+                isActive
+                  ? 'bg-gradient-to-r from-kaka-terracotta to-kaka-terracotta-dark text-white border border-kaka-terracotta shadow-md scale-105'
+                  : 'bg-white hover:bg-kaka-cream text-kaka-charcoal/80 border border-kaka-gold/40 hover:border-kaka-gold'
+              }`;
+
+              if (standalone && !dietFilter) {
+                const targetTo = cat.id === 'all' ? '/menu' : CATEGORY_SLUG_MAP[cat.id];
+                return (
+                  <Link key={cat.id} to={targetTo} className={pillClass}>
+                    {cat.label}
+                  </Link>
+                );
+              }
+
               return (
                 <button
                   key={cat.id}
+                  type="button"
                   onClick={() => handleSelectCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-serif font-bold whitespace-nowrap transition-all shadow-sm ${
-                    isActive
-                      ? 'bg-gradient-to-r from-kaka-terracotta to-kaka-terracotta-dark text-white border border-kaka-terracotta shadow-md scale-105'
-                      : 'bg-white hover:bg-kaka-cream text-kaka-charcoal/80 border border-kaka-gold/40 hover:border-kaka-gold'
-                  }`}
+                  className={pillClass}
                 >
                   {cat.label}
                 </button>
@@ -341,7 +404,7 @@ export default function MenuSection() {
                   type="button"
                   onClick={() => setMobileTab('vegan-jain')}
                   className={`min-h-[44px] py-2.5 px-3 rounded-xl font-serif font-bold text-xs border-2 transition-colors flex items-center justify-center gap-1.5 ${
-                    mobileTab === 'vegan-jain'
+                    activeMobileTab === 'vegan-jain'
                       ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
                       : 'bg-white text-kaka-charcoal border-kaka-gold/50'
                   }`}
@@ -353,7 +416,7 @@ export default function MenuSection() {
                   type="button"
                   onClick={() => setMobileTab('only-jain')}
                   className={`min-h-[44px] py-2.5 px-3 rounded-xl font-serif font-bold text-xs border-2 transition-colors flex items-center justify-center gap-1.5 ${
-                    mobileTab === 'only-jain'
+                    activeMobileTab === 'only-jain'
                       ? 'bg-jain-amber text-white border-amber-600 shadow-sm'
                       : 'bg-white text-kaka-charcoal border-kaka-gold/50'
                   }`}
@@ -367,7 +430,7 @@ export default function MenuSection() {
               {columns.map((col) => (
                 <div
                   key={col.key}
-                  className={!isSearching && mobileTab !== col.key ? 'hidden lg:block' : 'block'}
+                  className={!isSearching && activeMobileTab !== col.key ? 'hidden lg:block' : 'block'}
                 >
                   <div className={`bg-white rounded-2xl p-5 sm:p-6 border-2 ${col.borderClass} shadow-sm mb-6 space-y-2`}>
                     <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -423,23 +486,23 @@ export default function MenuSection() {
               ))}
             </div>
 
-            {/* Pure Veg & Vegan Specials (Collapsed by default; auto-expands on search) */}
+            {/* Pure Veg & Vegan Specials (Collapsed by default; auto-expands on search or Vegan/Pure-Veg focus) */}
             {otherVegItems.length > 0 && (
               <div className="mt-10">
                 <button
                   type="button"
-                  onClick={() => setShowOtherVeg(!showOtherVeg)}
+                  onClick={() => setUserToggledOtherVeg(!showOtherVegExpanded)}
                   className="min-h-[44px] w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-kaka-cream text-kaka-charcoal border-2 border-kaka-gold/60 font-serif font-bold text-xs shadow-sm transition-colors flex items-center justify-between gap-3"
                 >
                   <span className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-sattvic-green shrink-0" />
                     <span>
-                      {showOtherVeg || isSearching
+                      {showOtherVegExpanded
                         ? `Hide Pure Veg & Vegan Specials (${otherVegItems.length} Dishes)`
                         : `Show Pure Veg & Vegan Specials (${otherVegItems.length} Dishes)`}
                     </span>
                   </span>
-                  {showOtherVeg || isSearching ? (
+                  {showOtherVegExpanded ? (
                     <ChevronUp className="w-4 h-4 text-kaka-terracotta shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-kaka-terracotta shrink-0" />
@@ -448,7 +511,7 @@ export default function MenuSection() {
 
                 <div
                   className={`grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 ${
-                    showOtherVeg || isSearching ? '' : 'hidden'
+                    showOtherVegExpanded ? '' : 'hidden'
                   }`}
                 >
                   {otherVegItems.map((item) => renderDishCard(item, false))}

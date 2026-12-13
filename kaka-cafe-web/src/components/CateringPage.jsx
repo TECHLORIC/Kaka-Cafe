@@ -1,11 +1,15 @@
 import React from 'react';
 import { Phone, Sparkles, ExternalLink, ShieldCheck, Flame, UtensilsCrossed } from 'lucide-react';
 
-export default function CateringPage({ onOpenKakaGroup }) {
+export default function CateringPage({ onOpenKakaGroup, standalone = true }) {
+  const HeadingTag = standalone ? 'h1' : 'h2';
+
   return (
     <section
       id="catering"
-      className="pt-28 sm:pt-36 pb-24 px-4 md:px-8 bg-gradient-to-b from-kaka-cream via-kaka-parchment/70 to-kaka-cream relative overflow-hidden"
+      className={`${
+        standalone ? 'pt-28 sm:pt-36 pb-24' : 'pt-12 pb-24 border-t border-kaka-gold/30 scroll-mt-20'
+      } px-4 md:px-8 bg-gradient-to-b from-kaka-cream via-kaka-parchment/70 to-kaka-cream relative overflow-hidden`}
     >
       {/* Decorative Jaali Pattern */}
       <div className="absolute inset-0 bg-jaali-light opacity-50 pointer-events-none" />
@@ -22,9 +26,9 @@ export default function CateringPage({ onOpenKakaGroup }) {
                 <span>Operational Tier 02 • Large Outdoor Gatherings</span>
               </span>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-cream tracking-wide">
+              <HeadingTag className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-cream tracking-wide">
                 The Kaka Group — <span className="gold-shine-text">Pure Veg &amp; Jain Catering in North Bengaluru</span>
-              </h1>
+              </HeadingTag>
 
               <p className="text-sm md:text-base text-kaka-parchment/80 max-w-2xl mx-auto leading-relaxed">
                 For large-scale events with <strong>100 to 2,000+ guests</strong>, The Kaka Group takes charge of your milestone celebration anywhere in Bangalore.

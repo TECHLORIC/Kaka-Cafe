@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Star, ExternalLink, Sparkles, X, ChevronLeft, ChevronRight, Quote, ShieldCheck, Camera } from 'lucide-react';
 import { GOOGLE_REVIEWS_URL, RATING_SUMMARY, TESTIMONIALS, GALLERY_PHOTOS } from '../data/reviewsData';
 
-export default function GallerySection() {
+export default function GallerySection({ standalone = true }) {
+  const HeadingTag = standalone ? 'h1' : 'h2';
   const [selectedImage, setSelectedImage] = useState(null);
   const [activeCategory, setActiveCategory] = useState('All');
 
@@ -12,7 +13,12 @@ export default function GallerySection() {
     : GALLERY_PHOTOS.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="gallery" className="pt-28 sm:pt-36 pb-24 px-4 md:px-8 bg-kaka-cream relative overflow-hidden">
+    <section
+      id="gallery"
+      className={`${
+        standalone ? 'pt-28 sm:pt-36 pb-24' : 'py-24 scroll-mt-20'
+      } px-4 md:px-8 bg-kaka-cream relative overflow-hidden`}
+    >
       {/* Decorative Jaali texture */}
       <div className="absolute inset-0 bg-jaali-light opacity-50 pointer-events-none" />
 
@@ -24,9 +30,9 @@ export default function GallerySection() {
             <span>Verified Acclaim & Haveli Snaps</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
+          <HeadingTag className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
             Loved by Bangalore, <span className="text-kaka-terracotta">Cherished by Guests</span>
-          </h1>
+          </HeadingTag>
 
           <p className="text-sm md:text-base text-kaka-charcoal/80 leading-relaxed">
             Real guest reviews and glimpses from our Yelahanka dining hall, night garden patio, and shahi rasoi.

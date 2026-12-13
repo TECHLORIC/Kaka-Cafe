@@ -15,12 +15,21 @@ import TableReservationModal from './components/TableReservationModal';
 import KakaGroupModal from './components/KakaGroupModal';
 import OrderOnlineModal from './components/OrderOnlineModal';
 import MobileStickyDock from './components/MobileStickyDock';
-import { SEO_ROUTES_BY_PATH } from './data/seoRoutes';
+import { SEO_ROUTES, SEO_ROUTES_BY_PATH } from './data/seoRoutes';
+
+const FOOD_SUBROUTES = SEO_ROUTES.filter((r) => r.categoryFilter || r.dietFilter);
 
 function setMetaContent(selector, content) {
   const el = document.querySelector(selector);
   if (el && content) {
     el.setAttribute('content', content);
+  }
+}
+
+function setLinkHref(selector, href) {
+  const el = document.querySelector(selector);
+  if (el && href) {
+    el.setAttribute('href', href);
   }
 }
 
@@ -45,10 +54,9 @@ function RouteManager() {
     setMetaContent('meta[name="twitter:title"]', routeMeta.title);
     setMetaContent('meta[name="twitter:description"]', routeMeta.description);
 
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) {
-      canonicalEl.setAttribute('href', routeMeta.canonical);
-    }
+    setLinkHref('link[rel="canonical"]', routeMeta.canonical);
+    setLinkHref('link[rel="alternate"][hreflang="en-IN"]', routeMeta.canonical);
+    setLinkHref('link[rel="alternate"][hreflang="x-default"]', routeMeta.canonical);
 
     if (location.hash) {
       const targetId = location.hash.slice(1);
@@ -93,13 +101,43 @@ export default function App() {
                   onOpenKakaGroup={() => setIsKakaGroupOpen(true)}
                   onOpenOrderOnline={() => setIsOrderOnlineOpen(true)}
                 />
+                <AboutSection standalone={false} />
                 <OfferingsSection />
                 <MustTrySection />
+                <MenuSection standalone={false} />
+                <GallerySection standalone={false} />
+                <KittyPartyPage standalone={false} />
+                <CateringPage
+                  standalone={false}
+                  onOpenKakaGroup={() => setIsKakaGroupOpen(true)}
+                />
+                <ContactSection
+                  standalone={false}
+                  onOpenReservation={() => setIsReservationOpen(true)}
+                  onOpenKakaGroup={() => setIsKakaGroupOpen(true)}
+                />
               </>
             }
           />
           <Route path="/about" element={<AboutSection />} />
-          <Route path="/menu" element={<MenuSection />} />
+          <Route path="/menu" element={<MenuSection key="/menu" />} />
+          {FOOD_SUBROUTES.map((route) => (
+            <Route
+              key={route.path}
+              path={route.path}
+              element={
+                <MenuSection
+                  key={route.path}
+                  standalone={true}
+                  categoryFilter={route.categoryFilter || null}
+                  dietFilter={route.dietFilter || null}
+                  headingPrefix={route.h1Prefix}
+                  headingHighlight={route.h1Highlight}
+                  headingSubtitle={route.subtitle}
+                />
+              }
+            />
+          ))}
           <Route path="/gallery" element={<GallerySection />} />
           <Route path="/kitty-party" element={<KittyPartyPage />} />
           <Route

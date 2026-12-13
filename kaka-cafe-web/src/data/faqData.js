@@ -30,5 +30,13 @@ export const FAQS = [
   {
     q: "How close is Kaka Cafe to Kempegowda International Airport (BLR) and Manyata Tech Park?",
     a: "Kaka Cafe is conveniently situated off the NH-44 / Airport Road (Bellary Road) corridor in Yelahanka, making it an easy stop for Airport travelers heading to or from Devanahalli and a popular lunch, paratha, and team-outing spot for professionals from Manyata Tech Park, Hebbal, Jakkur, and Sahakar Nagar."
+  },
+  {
+    q: "What food options are available for breakfast, lunch, evening snacks, and dinner at Kaka Cafe Yelahanka?",
+    a: "We serve freshly cooked 100% pure vegetarian meals all day from 10:00 AM to 10:00 PM: hot cast-iron stuffed parathas (Aloo, Cheese, Paneer, Gobi, Aloo Pyaz), Sindhi Dal Pakwaan, Desi Masala Tea, and Filter Coffee for late breakfast or brunch; Executive Combo Thalis, Rajasthani Dal Bati Churma, Dudh Sev Tamatar, and Jeera Rice for lunch; Crispy Corn, Bhel Puri, Cheese Grilled Sandwiches, Desi Butter Maggi, and Kesar Sweet Lassi for evening snacks; and Kaju Paneer, Paneer Butter Masala, Triple-Lentil Dal Special, hot pure ghee phulkas, and Sindhi Shahi Gurari for dinner."
+  },
+  {
+    q: "Can I order pure veg North Indian, Rajasthani, Jain, or Vegan food online from Kaka Cafe?",
+    a: "Yes! You can order directly for takeaway or inquiry on WhatsApp at +91 7022470962, or order doorstep delivery via Zomato and Swiggy across Yelahanka, Jakkur, Sahakar Nagar, Vidyaranyapura, Thanisandra, Kogilu, Hebbal, and Manyata Tech Park."
   }
 ];

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Utensils, ChevronRight, X, ArrowUpRight, Flame } from 'lucide-react';
 import PolymorphicFoodFrame from './PolymorphicFoodFrame';
@@ -111,6 +111,7 @@ const OFFERING_TILES = [
 export default function OfferingsSection() {
   const [selectedTile, setSelectedTile] = useState(null);
   const navigate = useNavigate();
+  const [, setSearchParams] = useSearchParams();
 
   const handleTileClick = (tile) => {
     setSelectedTile(tile);
@@ -118,6 +119,14 @@ export default function OfferingsSection() {
 
   const handleGoToMenu = (categoryId) => {
     setSelectedTile(null);
+    const menuEl = document.getElementById('menu');
+    if (menuEl) {
+      setSearchParams(categoryId && categoryId !== 'all' ? { category: categoryId } : {}, {
+        replace: true,
+      });
+      menuEl.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     navigate(`/menu?category=${encodeURIComponent(categoryId)}`);
   };
 

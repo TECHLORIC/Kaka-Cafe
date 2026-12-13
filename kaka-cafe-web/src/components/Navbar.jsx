@@ -75,6 +75,9 @@ export default function Navbar({ onOpenOrderOnline }) {
             <img
               src="/assets/logo.png"
               alt="Kaka Cafe Yelahanka — Pure Veg North Indian & Rajasthani Restaurant Logo"
+              width={58}
+              height={58}
+              decoding="async"
               className="w-full h-full object-contain filter drop-shadow-sm"
             />
           </div>

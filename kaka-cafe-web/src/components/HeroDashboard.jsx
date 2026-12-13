@@ -380,7 +380,7 @@ export default function HeroDashboard({ onOpenKakaGroup, onOpenOrderOnline }) {
         {/* Subtle Animated Mouse Scroll Pill */}
         <div className="flex justify-center mt-4">
           <button
-            onClick={() => scrollTo('offerings')}
+            onClick={() => scrollTo('about')}
             aria-label="Scroll down to content"
             className="w-6 h-9 rounded-full border-2 border-kaka-gold/80 flex items-start justify-center p-1 hover:border-[#FAB818] transition-colors bg-black/40 backdrop-blur-sm"
           >

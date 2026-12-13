@@ -22,6 +22,10 @@ export default function Footer({ onOpenKakaGroup }) {
                 <img
                   src="/assets/logo.png"
                   alt="Kaka Cafe Royal Handlebar Moustache"
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  decoding="async"
                   className="w-11 h-11 object-contain"
                 />
               </div>
@@ -50,12 +54,18 @@ export default function Footer({ onOpenKakaGroup }) {
               <span className="px-2.5 py-1 rounded-full bg-white/10 text-kaka-cream border border-white/20">
                 🚫 Zero Palm Oil
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-jain-amber/20 text-jain-amber border border-jain-amber/30">
+              <Link
+                to="/jain-food"
+                className="px-2.5 py-1 rounded-full bg-jain-amber/20 text-jain-amber border border-jain-amber/30 hover:bg-jain-amber/30 transition-colors"
+              >
                 Strict Jain [J]
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              </Link>
+              <Link
+                to="/vegan-food"
+                className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
+              >
                 Vegan [V]
-              </span>
+              </Link>
             </div>
           </div>
 

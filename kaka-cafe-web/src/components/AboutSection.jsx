@@ -2,9 +2,16 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Quote } from 'lucide-react';
 
-export default function AboutSection() {
+export default function AboutSection({ standalone = true }) {
+  const HeadingTag = standalone ? 'h1' : 'h2';
+
   return (
-    <section id="about" className="relative pt-28 sm:pt-36 pb-20 md:pb-28 px-4 md:px-8 bg-kaka-parchment/70 overflow-hidden border-t border-b border-kaka-gold/30 scroll-mt-20">
+    <section
+      id="about"
+      className={`relative ${
+        standalone ? 'pt-28 sm:pt-36 pb-20 md:pb-28' : 'py-20 md:py-28'
+      } px-4 md:px-8 bg-kaka-parchment/70 overflow-hidden border-t border-b border-kaka-gold/30 scroll-mt-20`}
+    >
       {/* Subtle Rajasthani jaali texture */}
       <div className="absolute inset-0 bg-jaali-light opacity-30 pointer-events-none" />
 
@@ -33,6 +40,8 @@ export default function AboutSection() {
                   <motion.img
                     src="/assets/heritage_fresco.webp"
                     alt="Traditional Rajasthani Haveli Wall Fresco at Kaka Cafe Pure Veg Restaurant in Yelahanka, Bengaluru"
+                    width={800}
+                    height={600}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-80 sm:h-96 object-cover object-center filter brightness-[0.95] contrast-[1.05]"
@@ -63,6 +72,10 @@ export default function AboutSection() {
                   <img
                     src="/assets/logo.png"
                     alt="The Royal Handlebar Moustache Emblem"
+                    width={56}
+                    height={56}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain invert"
                   />
                 </div>
@@ -93,10 +106,10 @@ export default function AboutSection() {
             </div>
 
             {/* Main Section Heading */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-kaka-charcoal leading-tight">
+            <HeadingTag className="text-2xl sm:text-3xl md:text-4xl font-serif font-black text-kaka-charcoal leading-tight">
               The Story Behind the Moustache —{' '}
               <span className="text-kaka-terracotta">Honest Homestyle Cooking</span>
-            </h1>
+            </HeadingTag>
 
             {/* Highlighted Quote Box */}
             <div className="relative p-6 rounded-2xl bg-white border-l-4 border-kaka-terracotta border-y border-r border-kaka-gold/30 shadow-sm">

@@ -92,6 +92,7 @@ export default function PolymorphicFoodFrame({
           }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           loading="lazy"
+          decoding="async"
         />
 
         {/* Shimmer / Vignette overlay */}
