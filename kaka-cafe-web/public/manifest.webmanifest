@@ -1,0 +1,17 @@
+{
+  "name": "Kaka Cafe Bengaluru",
+  "short_name": "Kaka Cafe",
+  "description": "Best 100% Pure Veg North Indian, Rajasthani Dal Bati Churma & Punjabi restaurant in Yelahanka, Bengaluru with Strict Jain and Vegan options.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#FAB818",
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "500x500",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
